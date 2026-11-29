@@ -14,7 +14,7 @@ const bootstrap = async (): Promise<void> => {
       process.exit(1);
     });
   } catch (error) {
-    console.error("Bootstrap failed:", error);
+    console.error("failed to start server:", error);
     process.exit(1);
   }
 };
