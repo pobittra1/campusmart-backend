@@ -1,6 +1,7 @@
 import express, { Request, Response } from "express";
 import cors from "cors";
 import { prisma } from "./lib/prisma";
+import { indexRoutes } from "./app/routes";
 
 const app = express();
 
@@ -8,6 +9,9 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+
+// modules indexx routes
+app.use("/api/v1", indexRoutes);
 
 //basic route
 app.get("/", async (req: Request, res: Response) => {
