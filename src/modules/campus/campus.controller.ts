@@ -56,9 +56,32 @@ const deleteCampus = async (req: Request, res: Response) => {
     });
   }
 };
+const updateCampus = async (req: Request, res: Response) => {
+  try {
+    const { campusId } = req.params;
+    const updateData = req.body;
+    const campus = await campusService.updateCampus(
+      campusId as string,
+      updateData,
+    );
+    res.status(200).json({
+      success: true,
+      message: "Campus updated successfully !",
+      data: campus,
+    });
+  } catch (err: any) {
+    console.log(err);
+    res.status(401).json({
+      success: false,
+      message: "Campus update failed !",
+      error: err.message,
+    });
+  }
+};
 
 export const campusController = {
   createCampus,
   getAllCampuses,
   deleteCampus,
+  updateCampus,
 };

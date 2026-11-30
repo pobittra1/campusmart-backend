@@ -21,8 +21,17 @@ const deleteCampus = async (campusId: string) => {
     },
   });
 };
+const updateCampus = async (campusId: string, updatedData: Partial<Campus>) => {
+  return await prisma.campus.update({
+    where: {
+      id: campusId,
+    },
+    data: updatedData,
+  });
+};
 export const campusService = {
   createCampus,
   getAllCampuses,
   deleteCampus,
+  updateCampus,
 };
