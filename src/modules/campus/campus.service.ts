@@ -9,6 +9,20 @@ const createCampus = async (payload: Campus): Promise<Campus> => {
   return campus;
 };
 
+const getAllCampuses = async () => {
+  const campuses = await prisma.campus.findMany();
+  return campuses;
+};
+
+const deleteCampus = async (campusId: string) => {
+  return await prisma.campus.delete({
+    where: {
+      id: campusId,
+    },
+  });
+};
 export const campusService = {
   createCampus,
+  getAllCampuses,
+  deleteCampus,
 };
