@@ -2,31 +2,35 @@
 import { Request, Response } from "express";
 import { campusService } from "./campus.service";
 import { catchAsync } from "../../shared/catchAsync";
+import { sendResponse } from "../../shared/sendResponse";
 
 const createCampus = catchAsync(async (req: Request, res: Response) => {
   const payload = req.body;
   const data = await campusService.createCampus(payload);
-  return res.status(201).json({
+  sendResponse(res, {
+    httpStatusCode: 201,
     success: true,
-    message: "Campus created successfully !",
+    message: "Campus Created successfully !",
     data,
   });
 });
 
 const getAllCampuses = catchAsync(async (rq: Request, res: Response) => {
   const campuses = await campusService.getAllCampuses();
-  res.status(200).json({
+  sendResponse(res, {
+    httpStatusCode: 201,
     success: true,
-    message: "Get All Campuses successfully !",
+    message: "All Campus Retrive successfully !",
     data: campuses,
   });
 });
 const deleteCampus = catchAsync(async (req: Request, res: Response) => {
   const { campusId } = req.params;
   const campus = await campusService.deleteCampus(campusId as string);
-  res.status(200).json({
+  sendResponse(res, {
+    httpStatusCode: 201,
     success: true,
-    message: "Campus deleted successfully !",
+    message: "Campus Delted successfully !",
     data: campus,
   });
 });
@@ -37,9 +41,10 @@ const updateCampus = catchAsync(async (req: Request, res: Response) => {
     campusId as string,
     updateData,
   );
-  res.status(200).json({
+  sendResponse(res, {
+    httpStatusCode: 201,
     success: true,
-    message: "Campus updated successfully !",
+    message: "Campus Updated successfully !",
     data: campus,
   });
 });
