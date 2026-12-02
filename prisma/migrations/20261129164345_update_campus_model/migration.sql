@@ -1,0 +1,3 @@
+-- AlterTable
+ALTER TABLE "campuses" ALTER COLUMN "createdAt" SET DEFAULT CURRENT_TIMESTAMP,
+ADD CONSTRAINT "campuses_pkey" PRIMARY KEY ("id");
