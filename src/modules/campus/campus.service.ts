@@ -1,5 +1,5 @@
 import { Campus } from "../../generated/prisma/client";
-import { prisma } from "../../lib/prisma";
+import { prisma } from "../../app/lib/prisma";
 
 const createCampus = async (payload: Campus): Promise<Campus> => {
   const campus = await prisma.campus.create({

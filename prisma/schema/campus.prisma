@@ -3,6 +3,7 @@ model Campus {
     name      String   @db.VarChar(150)
     code      String   @unique @db.VarChar(20)
     address   String   @db.Text
+    users     User[]
     isActive  Boolean  @default(true)
     createdAt DateTime @default(now())
     updatedAt DateTime @updatedAt

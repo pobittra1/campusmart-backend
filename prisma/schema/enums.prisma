@@ -1,0 +1,50 @@
+enum UserRole {
+    STUDENT
+    ADMIN
+}
+
+enum UserStatus {
+    ACTIVE
+    BLOCKED
+    DELETED
+}
+
+enum SellerStatus {
+    NOT_REQUESTED
+    PENDING
+    APPROVED
+    REJECTED
+    SUSPENDED
+}
+
+enum ApplicationStatus {
+    PENDING
+    APPROVED
+    REJECTED
+}
+
+enum ProductCondition {
+    NEW
+    USED
+}
+
+enum ProductStatus {
+    AVAILABLE
+    SOLD
+    REMOVED
+}
+
+enum ReportReason {
+    FAKE_PRODUCT
+    MISLEADING_INFORMATION
+    INAPPROPRITATE_CONTENT
+    SCAM
+    OTHER
+}
+
+enum ReportStatus {
+    PENDING
+    REVIEWED
+    DISMISSED
+    ACTION_TAKEN
+}

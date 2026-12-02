@@ -198,6 +198,7 @@ export type CampusWhereInput = {
   isActive?: Prisma.BoolFilter<"Campus"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Campus"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Campus"> | Date | string
+  users?: Prisma.UserListRelationFilter
 }
 
 export type CampusOrderByWithRelationInput = {
@@ -208,6 +209,7 @@ export type CampusOrderByWithRelationInput = {
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  users?: Prisma.UserOrderByRelationAggregateInput
 }
 
 export type CampusWhereUniqueInput = Prisma.AtLeast<{
@@ -221,6 +223,7 @@ export type CampusWhereUniqueInput = Prisma.AtLeast<{
   isActive?: Prisma.BoolFilter<"Campus"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Campus"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Campus"> | Date | string
+  users?: Prisma.UserListRelationFilter
 }, "id" | "code">
 
 export type CampusOrderByWithAggregationInput = {
@@ -257,6 +260,7 @@ export type CampusCreateInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  users?: Prisma.UserCreateNestedManyWithoutCampusInput
 }
 
 export type CampusUncheckedCreateInput = {
@@ -267,6 +271,7 @@ export type CampusUncheckedCreateInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  users?: Prisma.UserUncheckedCreateNestedManyWithoutCampusInput
 }
 
 export type CampusUpdateInput = {
@@ -277,6 +282,7 @@ export type CampusUpdateInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  users?: Prisma.UserUpdateManyWithoutCampusNestedInput
 }
 
 export type CampusUncheckedUpdateInput = {
@@ -287,6 +293,7 @@ export type CampusUncheckedUpdateInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  users?: Prisma.UserUncheckedUpdateManyWithoutCampusNestedInput
 }
 
 export type CampusCreateManyInput = {
@@ -319,6 +326,11 @@ export type CampusUncheckedUpdateManyInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
+export type CampusScalarRelationFilter = {
+  is?: Prisma.CampusWhereInput
+  isNot?: Prisma.CampusWhereInput
+}
+
 export type CampusCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
@@ -349,18 +361,105 @@ export type CampusMinOrderByAggregateInput = {
   updatedAt?: Prisma.SortOrder
 }
 
-export type StringFieldUpdateOperationsInput = {
-  set?: string
+export type CampusCreateNestedOneWithoutUsersInput = {
+  create?: Prisma.XOR<Prisma.CampusCreateWithoutUsersInput, Prisma.CampusUncheckedCreateWithoutUsersInput>
+  connectOrCreate?: Prisma.CampusCreateOrConnectWithoutUsersInput
+  connect?: Prisma.CampusWhereUniqueInput
 }
 
-export type BoolFieldUpdateOperationsInput = {
-  set?: boolean
+export type CampusUpdateOneRequiredWithoutUsersNestedInput = {
+  create?: Prisma.XOR<Prisma.CampusCreateWithoutUsersInput, Prisma.CampusUncheckedCreateWithoutUsersInput>
+  connectOrCreate?: Prisma.CampusCreateOrConnectWithoutUsersInput
+  upsert?: Prisma.CampusUpsertWithoutUsersInput
+  connect?: Prisma.CampusWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CampusUpdateToOneWithWhereWithoutUsersInput, Prisma.CampusUpdateWithoutUsersInput>, Prisma.CampusUncheckedUpdateWithoutUsersInput>
 }
 
-export type DateTimeFieldUpdateOperationsInput = {
-  set?: Date | string
+export type CampusCreateWithoutUsersInput = {
+  id?: string
+  name: string
+  code: string
+  address: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
 }
 
+export type CampusUncheckedCreateWithoutUsersInput = {
+  id?: string
+  name: string
+  code: string
+  address: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type CampusCreateOrConnectWithoutUsersInput = {
+  where: Prisma.CampusWhereUniqueInput
+  create: Prisma.XOR<Prisma.CampusCreateWithoutUsersInput, Prisma.CampusUncheckedCreateWithoutUsersInput>
+}
+
+export type CampusUpsertWithoutUsersInput = {
+  update: Prisma.XOR<Prisma.CampusUpdateWithoutUsersInput, Prisma.CampusUncheckedUpdateWithoutUsersInput>
+  create: Prisma.XOR<Prisma.CampusCreateWithoutUsersInput, Prisma.CampusUncheckedCreateWithoutUsersInput>
+  where?: Prisma.CampusWhereInput
+}
+
+export type CampusUpdateToOneWithWhereWithoutUsersInput = {
+  where?: Prisma.CampusWhereInput
+  data: Prisma.XOR<Prisma.CampusUpdateWithoutUsersInput, Prisma.CampusUncheckedUpdateWithoutUsersInput>
+}
+
+export type CampusUpdateWithoutUsersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type CampusUncheckedUpdateWithoutUsersInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  code?: Prisma.StringFieldUpdateOperationsInput | string
+  address?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+
+/**
+ * Count Type CampusCountOutputType
+ */
+
+export type CampusCountOutputType = {
+  users: number
+}
+
+export type CampusCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  users?: boolean | CampusCountOutputTypeCountUsersArgs
+}
+
+/**
+ * CampusCountOutputType without action
+ */
+export type CampusCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CampusCountOutputType
+   */
+  select?: Prisma.CampusCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * CampusCountOutputType without action
+ */
+export type CampusCountOutputTypeCountUsersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.UserWhereInput
+}
 
 
 export type CampusSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -371,6 +470,8 @@ export type CampusSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   isActive?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  users?: boolean | Prisma.Campus$usersArgs<ExtArgs>
+  _count?: boolean | Prisma.CampusCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["campus"]>
 
 export type CampusSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -404,10 +505,18 @@ export type CampusSelectScalar = {
 }
 
 export type CampusOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "code" | "address" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["campus"]>
+export type CampusInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  users?: boolean | Prisma.Campus$usersArgs<ExtArgs>
+  _count?: boolean | Prisma.CampusCountOutputTypeDefaultArgs<ExtArgs>
+}
+export type CampusIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
+export type CampusIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
 
 export type $CampusPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Campus"
-  objects: {}
+  objects: {
+    users: Prisma.$UserPayload<ExtArgs>[]
+  }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     name: string
@@ -810,6 +919,7 @@ readonly fields: CampusFieldRefs;
  */
 export interface Prisma__CampusClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  users<T extends Prisma.Campus$usersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Campus$usersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -863,6 +973,10 @@ export type CampusFindUniqueArgs<ExtArgs extends runtime.Types.Extensions.Intern
    */
   omit?: Prisma.CampusOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CampusInclude<ExtArgs> | null
+  /**
    * Filter, which Campus to fetch.
    */
   where: Prisma.CampusWhereUniqueInput
@@ -881,6 +995,10 @@ export type CampusFindUniqueOrThrowArgs<ExtArgs extends runtime.Types.Extensions
    */
   omit?: Prisma.CampusOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CampusInclude<ExtArgs> | null
+  /**
    * Filter, which Campus to fetch.
    */
   where: Prisma.CampusWhereUniqueInput
@@ -898,6 +1016,10 @@ export type CampusFindFirstArgs<ExtArgs extends runtime.Types.Extensions.Interna
    * Omit specific fields from the Campus
    */
   omit?: Prisma.CampusOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CampusInclude<ExtArgs> | null
   /**
    * Filter, which Campus to fetch.
    */
@@ -947,6 +1069,10 @@ export type CampusFindFirstOrThrowArgs<ExtArgs extends runtime.Types.Extensions.
    */
   omit?: Prisma.CampusOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CampusInclude<ExtArgs> | null
+  /**
    * Filter, which Campus to fetch.
    */
   where?: Prisma.CampusWhereInput
@@ -994,6 +1120,10 @@ export type CampusFindManyArgs<ExtArgs extends runtime.Types.Extensions.Internal
    * Omit specific fields from the Campus
    */
   omit?: Prisma.CampusOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CampusInclude<ExtArgs> | null
   /**
    * Filter, which Campuses to fetch.
    */
@@ -1043,6 +1173,10 @@ export type CampusCreateArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
    */
   omit?: Prisma.CampusOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CampusInclude<ExtArgs> | null
+  /**
    * The data needed to create a Campus.
    */
   data: Prisma.XOR<Prisma.CampusCreateInput, Prisma.CampusUncheckedCreateInput>
@@ -1090,6 +1224,10 @@ export type CampusUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
    * Omit specific fields from the Campus
    */
   omit?: Prisma.CampusOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CampusInclude<ExtArgs> | null
   /**
    * The data needed to update a Campus.
    */
@@ -1157,6 +1295,10 @@ export type CampusUpsertArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
    */
   omit?: Prisma.CampusOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CampusInclude<ExtArgs> | null
+  /**
    * The filter to search for the Campus to update in case it exists.
    */
   where: Prisma.CampusWhereUniqueInput
@@ -1183,6 +1325,10 @@ export type CampusDeleteArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
    */
   omit?: Prisma.CampusOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CampusInclude<ExtArgs> | null
+  /**
    * Filter which Campus to delete.
    */
   where: Prisma.CampusWhereUniqueInput
@@ -1203,6 +1349,30 @@ export type CampusDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Intern
 }
 
 /**
+ * Campus.users
+ */
+export type Campus$usersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the User
+   */
+  select?: Prisma.UserSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the User
+   */
+  omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  where?: Prisma.UserWhereInput
+  orderBy?: Prisma.UserOrderByWithRelationInput | Prisma.UserOrderByWithRelationInput[]
+  cursor?: Prisma.UserWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.UserScalarFieldEnum | Prisma.UserScalarFieldEnum[]
+}
+
+/**
  * Campus without action
  */
 export type CampusDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1214,4 +1384,8 @@ export type CampusDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalA
    * Omit specific fields from the Campus
    */
   omit?: Prisma.CampusOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CampusInclude<ExtArgs> | null
 }

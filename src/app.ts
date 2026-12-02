@@ -1,6 +1,6 @@
 import express, { Request, Response } from "express";
 import cors from "cors";
-import { prisma } from "./lib/prisma";
+import { prisma } from "./app/lib/prisma";
 import { indexRoutes } from "./app/routes";
 
 const app = express();
