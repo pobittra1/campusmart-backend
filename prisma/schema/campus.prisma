@@ -1,0 +1,12 @@
+model Campus {
+    id        String   @id @default(uuid(7))
+    name      String   @db.VarChar(150)
+    code      String   @unique @db.VarChar(20)
+    address   String   @db.Text
+    isActive  Boolean  @default(true)
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+
+    @@index([code], name: "idx_campus_code")
+    @@map("campuses")
+}
