@@ -5,8 +5,9 @@ model User {
   email              String
   emailVerified      Boolean      @default(false)
   image              String?
-  campusId           String
-  campus             Campus       @relation(fields: [campusId], references: [id])
+  campusId           String?
+  campus             Campus?      @relation(fields: [campusId], references: [id])
+  isCampusVerified   Boolean      @default(false)
   role               UserRole     @default(STUDENT)
   sellerStatus       SellerStatus @default(NOT_REQUESTED)
   status             UserStatus   @default(ACTIVE)

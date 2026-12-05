@@ -326,9 +326,9 @@ export type CampusUncheckedUpdateManyInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
-export type CampusScalarRelationFilter = {
-  is?: Prisma.CampusWhereInput
-  isNot?: Prisma.CampusWhereInput
+export type CampusNullableScalarRelationFilter = {
+  is?: Prisma.CampusWhereInput | null
+  isNot?: Prisma.CampusWhereInput | null
 }
 
 export type CampusCountOrderByAggregateInput = {
@@ -367,10 +367,12 @@ export type CampusCreateNestedOneWithoutUsersInput = {
   connect?: Prisma.CampusWhereUniqueInput
 }
 
-export type CampusUpdateOneRequiredWithoutUsersNestedInput = {
+export type CampusUpdateOneWithoutUsersNestedInput = {
   create?: Prisma.XOR<Prisma.CampusCreateWithoutUsersInput, Prisma.CampusUncheckedCreateWithoutUsersInput>
   connectOrCreate?: Prisma.CampusCreateOrConnectWithoutUsersInput
   upsert?: Prisma.CampusUpsertWithoutUsersInput
+  disconnect?: Prisma.CampusWhereInput | boolean
+  delete?: Prisma.CampusWhereInput | boolean
   connect?: Prisma.CampusWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.CampusUpdateToOneWithWhereWithoutUsersInput, Prisma.CampusUpdateWithoutUsersInput>, Prisma.CampusUncheckedUpdateWithoutUsersInput>
 }

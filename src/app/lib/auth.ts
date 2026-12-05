@@ -13,7 +13,9 @@ export const auth = betterAuth({
   }),
   emailAndPassword: {
     enabled: true,
+    requireEmailVerification: true,
   },
+
   user: {
     additionalFields: {
       phone: {
